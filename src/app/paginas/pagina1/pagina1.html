@@ -1,0 +1,23 @@
+<button type="button" (click)="CambiarNombre()">Cambiar</button>
+
+<p>Hola {{ nombre }}</p>
+
+<input type="text" name="nombre" [(ngModel)]="nombre" />
+
+<hr>
+
+<h3>Lista de Tareas</h3>
+
+<input 
+  type="text" 
+  placeholder="Escribe una tarea"
+  [(ngModel)]="nuevaTarea">
+
+<button (click)="agregarTarea()">Agregar</button>
+
+<ul>
+  <li *ngFor="let tarea of tareas; let i = index">
+    {{ tarea }}
+    <button (click)="eliminarTarea(i)">Eliminar</button>
+  </li>
+</ul>
